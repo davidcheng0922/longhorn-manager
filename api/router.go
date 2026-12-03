@@ -227,6 +227,8 @@ func NewRouter(s *Server) *mux.Router {
 	r.Methods("GET").Path("/v1/shards").Handler(f(schemas, s.ShardList))
 	r.Methods("GET").Path("/v1/shards/{name}").Handler(f(schemas, s.ShardGet))
 
+	r.Methods("GET").Path("/v1/resourcegraph").Handler(f(schemas, s.ResourceGraphGet))
+
 	r.Methods("POST").Path("/v1/supportbundles").Handler(f(schemas, s.SupportBundleCreate))
 	r.Methods("GET").Path("/v1/supportbundles").Handler(f(schemas, s.SupportBundleList))
 	r.Methods("GET").Path("/v1/supportbundles/{name}/{bundleName}").Handler(f(schemas,

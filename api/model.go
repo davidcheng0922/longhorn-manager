@@ -579,6 +579,13 @@ type SystemRestoreInput struct {
 	SystemBackup string `json:"systemBackup"`
 }
 
+type ResourceGraph struct {
+	client.Resource
+	Resources     []manager.GraphResource     `json:"resources"`
+	Relationships []manager.GraphRelationship `json:"relationships"`
+	GeneratedAt   string                      `json:"generatedAt"`
+}
+
 type Tag struct {
 	client.Resource
 	Name    string `json:"name"`
@@ -883,6 +890,7 @@ func NewSchema() *client.Schemas {
 
 	schemas.AddType("shardGroup", ShardGroup{})
 	schemas.AddType("shard", Shard{})
+	schemas.AddType("resourceGraph", ResourceGraph{})
 
 	return schemas
 }
